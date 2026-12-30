@@ -27,7 +27,13 @@ Now the glovebox port handles **zero power load** from the phone, eliminating di
 
 ![Bilingual Annotated Wiring Diagram](wiring-diagram.png)
 
-*(Photo shows the splice exposed for demonstration only. Wrap everything securely with heat-shrink/tape after testing!)*
+### Close-Up Splice Photos
+
+| Full Splice Layout | Data & 3-Way Ground Solder Joints |
+| :---: | :---: |
+| ![Full Splice Close-Up](01.jpg) | ![Solder Joints Close-Up](02.jpg) |
+
+*(Left black = Extension Female **B**, left white = Power Cable **C**, right black = Extension Male **A** / glovebox side. All 3 taped-off unused ends are visible: **A's red +5V wire** at top-right, and **C's green/white wires** at bottom-left. Photos show the splice exposed for demonstration only — wrap everything securely with heat-shrink/tape after testing!)*
 
 ---
 
@@ -101,7 +107,7 @@ Count the wires on each end to make sure nothing got mixed up:
 ### Step 5: Mandatory 0V Safety Test & Wrap Up
 1. Plug **only** the **Power Cable (C)** into a 5V wall/USB charger (leave A and B unplugged).
 2. Use a **multimeter (DC voltage)** to confirm **0V** between Pin 1 (+5V) and GND / metal shell on **Extension Male (A)**.
-3. Only after confirming **0V**, verify all solder joints and trimmed foil/braid strands are safely insulated, wrap the entire splice tightly with automotive cloth/high-temp tape for strain relief, and test in the car!
+3. Only after confirming **0V**, dress/trim any stray foil and copper shield strands so they cannot pierce the tape, ensure every solder joint and the cut red wire are safely insulated, wrap the entire splice tightly with automotive cloth/high-temp tape for strain relief, and test in the car!
 
 ---
 
@@ -163,7 +169,13 @@ This specifically addresses wired disconnects/hangs caused by the glovebox USB p
 
 ![双语标注接线全景图](wiring-diagram.png)
 
-*（裸露状态仅用于演示，装车前务必做好完整绝缘并缠好胶带！）*
+### 接线细节特写
+
+| 完整分线特写 | 信号线与三根共地焊点特写 |
+| :---: | :---: |
+| ![完整分线特写](01.jpg) | ![焊点特写](02.jpg) |
+
+*（左侧黑线 = 延长线母头 **B**，左侧白线 = 外接供电线 **C**，右侧黑线 = 延长线公头 **A** / 手套箱端。图中 3 处黑胶带封死的线头清晰可见：右上角为 **A 的红线 +5V**，左下角为 **C 的绿/白线**。裸露状态仅用于演示，装车前务必做好完整绝缘并缠好胶带！）*
 
 ---
 
@@ -236,7 +248,7 @@ This specifically addresses wired disconnects/hangs caused by the glovebox USB p
 ### 第五步：上车前 0V 检测 & 整体包裹
 1. **先不要插车！** 只把**供电线（C）**插进家里的 5V 手机充电头（A 和 B 先悬空）。
 2. 拿**万用表直流电压档**测 **延长线公头（A）**的针脚与铁壳/黑线之间，**确认全为 0V**。
-3. 确认 0V 无误后，理顺并修剪多余的铝箔与屏蔽铜丝，确保每个接头和剪断的公头红线完全绝缘，最后用汽车绒布胶带/高温胶带整体裹紧防拉扯，再上车测试！
+3. 确认 0V 无误后，理顺并修剪多余的铝箔与裸露铜丝防止刺破胶带，确保每个接头和剪断的公头红线完全绝缘，最后用汽车绒布胶带/高温胶带整体裹紧防拉扯，再上车测试！
 
 ---
 
