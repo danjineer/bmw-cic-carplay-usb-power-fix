@@ -132,6 +132,16 @@ Count the wires on each end to make sure nothing got mixed up:
 - **PDC / Popups:** Reverse PDC pops up full-screen properly and returns to CarPlay cleanly afterward.
 - **Charging Rate:** Gained **~2% over 1.5 hours** (essentially maintaining battery level), because `2026.12.19-pr3` still caps `iAP2` charging negotiation at **500 mA** (#38).
 
+### Same-Car A/B Comparison vs. Stock Cable (Latest `12.19` Build, Dec 31, 2026)
+
+Even on the latest `12.19` build (which already caps `iAP2` charging at 500 mA in software), a stock cable still trips the glovebox USB port in back-to-back testing on the same car:
+
+- **Stock cable (IGN on, engine off):** Disconnected after **~4 minutes**. *(Note: Once the CIC trips and cuts off the USB port, plugging in the DIY cable right away will **not** revive it until the CIC is rebooted.)*
+- **Stock cable (engine idling):** Disconnected after **~2 minutes** → rebooted CIC → reconnected with stock cable → dropped again after only **~5 seconds**.
+- **DIY 5V power-injection cable (same idling conditions, after a clean CIC reboot):** Connected cleanly and stayed **100% stable with zero disconnects**.
+
+> **Important Tip:** Always start with the DIY cable on a fresh CIC boot (or reboot the CIC once if a stock cable already tripped the USB port).
+
 ## Disclaimer
 
 This specifically addresses wired disconnects/hangs caused by the glovebox USB port's 500 mA hardware limit. It may not fix unrelated pure-software bugs or specific CIC firmware issues. Attempt at your own risk!
@@ -270,6 +280,16 @@ This specifically addresses wired disconnects/hangs caused by the glovebox USB p
   - 拔掉**手套箱端**：手机显示停止充电（因 D+/D- 悬空无握手信号，属正常现象）。
 - **倒车与提示：** 倒车时正常全屏弹出 PDC/倒车雷达，倒完自动切回 CarPlay。
 - **充电速度：** 1.5 小时大约充 **2%**（基本保电不掉电），原因是当前版本默认向 iPhone 申请 **500mA** 充电电流（[#38](https://github.com/wdijahah/bmw-cic-mmi/issues/38)）。
+
+### 最新 `12.19` 版本同车 A/B 对比实测（2026/12/31）
+
+实测即使在已加入 500mA 软件限流的**最新 `12.19` 版本**下，用原车普通数据线依然会触发断连保护：
+
+- **普通线（仅通电不开机）：** **约 4 分钟**断连。*（注意：一旦原车 USB 口被主机保护切断，此时直接换插 DIY 线也无法恢复，必须重启主机后才会重新供电识别。）*
+- **普通线（点火怠速）：** **约 2 分钟**断连 → 重启主机后重连 → **约 5 秒**就再次自动断连。
+- **换上 DIY 独立供电线（不熄火、同样怠速条件，第二次重启主机后测试）：** **全程稳定不断连**，表现和原厂 CarPlay 一样稳。
+
+> **避坑提醒：** 如果用普通线已经把主机 USB 口搞断保护了，直接拔插换 DIY 线没反应是正常的，**务必先重启一次主机（或熄火锁车休眠后再试）**，再接 DIY 线即可稳定运行。
 
 ## 免责声明
 
