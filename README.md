@@ -63,7 +63,8 @@ Now the glovebox port handles **zero power load** from the phone, eliminating di
    - **End A — Extension Male** (plugs into the BMW glovebox USB)
    - **End B — Extension Female** (plugs into your phone's CarPlay data cable)
    - **End C — Power Cable** (plugs into your cigarette lighter USB charger)
-4. Strip back the outer jacket on all 3 ends, fold back/trim the foil and braided shield out of the way, and use your **precision wire stripper** to expose the thin inner wires inside each cable. Inside a standard USB cable you will see **4 colors**: **White (D-)**, **Green (D+)**, **Red (+5V)**, and **Black (GND)**.
+4. Strip back the outer jacket on all 3 ends, fold back/trim the foil and braided shield out of the way, and use your **precision wire stripper** to expose the thin inner wires inside each cable. Inside a standard USB 2.0 cable you will typically see **4 colors**: **White (D-)**, **Green (D+)**, **Red (+5V)**, and **Black (GND)**.
+   - *Note: A very small number of cheap/non-standard cables may use different or even mislabeled wire colors. You don't need any extra steps here — just wire by color normally, and **Step 5's mandatory 0V test will catch it automatically!***
 
 ### Step 2: Connect the Wires (By Color!)
 Only make these **4 connections**:
@@ -104,10 +105,30 @@ Count the wires on each end to make sure nothing got mixed up:
 
 ---
 
-### Step 5: Mandatory 0V Safety Test & Wrap Up
-1. Plug **only** the **Power Cable (C)** into a 5V wall/USB charger (leave A and B unplugged).
-2. Use a **multimeter (DC voltage)** to confirm **0V** between Pin 1 (+5V) and GND / metal shell on **Extension Male (A)**.
-3. Only after confirming **0V**, dress/trim any stray foil and copper shield strands so they cannot pierce the tape, ensure every solder joint and the cut red wire are safely insulated, wrap the entire splice tightly with automotive cloth/high-temp tape for strain relief, and test in the car!
+### ⚠️ Step 5: MANDATORY Multimeter Safety Test & Wrap Up (DO NOT SKIP!)
+
+> **⚠️ Why this check is mandatory (even if your wire colors looked completely normal):**
+> Rare cheap/non-standard USB cables can have **swapped or mislabeled internal wire colors**. As long as **Extension Female (B)** outputs ~5V and **all 4 contacts on Extension Male (A)** read **`0V`**, you eliminate the risk of external 5V backfeeding into and damaging your CIC port!
+
+| Black Probe (GND): Socket Rim / Charger Metal *(red arrows)* | Red Probe: Sweep All 4 Contacts (`0V`) *(red arrows)* |
+| :---: | :---: |
+| ![Cigarette Lighter Ground Points](04.png) | ![USB-A Male 4 Contacts](03.png) |
+
+1. **Set your multimeter to `DC Voltage` (`V⎓`, e.g., `20V` range).**
+   - *❌ Do **NOT** use continuity / buzzer mode for a powered test!*
+2. **Power up Power Cable (C) only** (leave A and B unplugged from the car and phone).
+   - **Where to put the Black probe (GND):**
+     - **Testing in the car (car charger plugged into 12V socket with IGN on):** Touch either metal surface shown by the arrows in `04.png` — the **exposed metal barrel of the charger** or the **outer silver metal rim of the cigarette lighter socket** *(do **NOT** poke the bottom center **+12V** pin!)*. If your charger is fully flush with no metal exposed, use a second empty 12V socket's inner metal wall, an unpainted chassis bolt, or the cable's own **GND (Pin 4 / black wire)**.
+     - **Testing at home (5V wall USB charger):** A wall charger is isolated from car ground — use the cable's own **black wire / GND (Pin 4)** instead.
+3. **Check 1 — Verify Extension Female (B) HAS power (`~4.7V–5.2V`):**
+   - Touch the **Red probe** to the `+5V` contact inside **Extension Female (B)**.
+   - Confirm you read **`~4.7V–5.2V`**! This proves **all 4 things at once**: the charger is plugged in and powered on, your black probe is on real ground, your multimeter/range is set correctly, and C → B `+5V` is connected.
+   - *(If it reads `0V`, fix your ground contact, charger seating, or ignition/power first before moving on!)*
+4. **Check 2 — Verify ALL 4 contacts on Extension Male (A) read `0V`:**
+   - Keep the Black probe on GND and touch the **Red probe** to **each of the 4 gold contacts** shown in `03.png` inside **Extension Male (A)** one by one.
+   - **✅ ALL 4 contacts read `0V` (or `< 0.1V`):** Safe! Zero external power can backfeed into your CIC glovebox USB port.
+   - **❌ ANY contact reads `> 0.5V` (e.g., `1V–5V`):** **STOP — DO NOT plug into your car!** Something is miswired, shorted by a stray copper strand, or you have a bad cable with mislabeled/swapped wire colors. Recheck your splice or replace the cable.
+5. Only after passing both checks, dress/trim any stray foil and copper shield strands so they cannot pierce the tape, ensure every solder joint and the cut red wire are safely insulated, wrap the entire splice tightly with automotive cloth/high-temp tape for strain relief, and plug into the car!
 
 ---
 
@@ -215,7 +236,8 @@ This specifically addresses wired disconnects/hangs caused by the glovebox USB p
    - **A：延长线公头**（以后插宝马手套箱 USB）
    - **B：延长线母头**（以后接你自己的手机数据线）
    - **C：外接供电线**（以后插点烟器车充 USB）
-4. 把这 3 根线头的外皮剥开，拨开或修剪好里面的铝箔/屏蔽网，再用**小剥线钳**把里面的细线皮剥掉露出铜丝。正常 USB 线里面都有 **4 根不同颜色的线**：**白色（D-）、绿色（D+）、红色（+5V）、黑色（GND）**。
+4. 把这 3 根线头的外皮剥开，拨开或修剪好里面的铝箔/屏蔽网，再用**小剥线钳**把里面的细线皮剥掉露出铜丝。正常标准 USB 2.0 线里面一般有 **4 根不同颜色的线**：**白色（D-）、绿色（D+）、红色（+5V）、黑色（GND）**。
+   - *说明：极少数廉价或杂牌非标线可能颜色不同、甚至乱标颜色。**这一步不用做任何额外操作**，正常按颜色接完就行，**第五步的 0V 检测会自动把这种线拦下来！***
 
 ### 第二步：先把要接的线接起来（按颜色看！）
 一共只需要接下面 **4 组**：
@@ -255,10 +277,30 @@ This specifically addresses wired disconnects/hangs caused by the glovebox USB p
 
 ---
 
-### 第五步：上车前 0V 检测 & 整体包裹
-1. **先不要插车！** 只把**供电线（C）**插进家里的 5V 手机充电头（A 和 B 先悬空）。
-2. 拿**万用表直流电压档**测 **延长线公头（A）**的针脚与铁壳/黑线之间，**确认全为 0V**。
-3. 确认 0V 无误后，理顺并修剪多余的铝箔与裸露铜丝防止刺破胶带，确保每个接头和剪断的公头红线完全绝缘，最后用汽车绒布胶带/高温胶带整体裹紧防拉扯，再上车测试！
+### ⚠️ 第五步：上车前必做万用表两步实测 & 整体包裹（绝对不能省！！）
+
+> **⚠️ 为什么要死守这一步（哪怕线色看起来完全正常）？**
+> 极少数劣质/杂牌非标线材存在**乱标线色**的情况。前面不需要多做什么复杂排查，只要严守下面**“先测母头 B 有 ~5V，再测公头 A 全部 4 个触点全为 0V”**，就能彻底杜绝外接 5V 倒灌损伤 CIC 主板的风险——接错线、毛刺搭线、乱标色假线全都能在这一步一网打尽！
+
+| 黑表笔（负极）搭点：箭头所指两处金属任选其一 | 红表笔逐一扫测公头 A 全部 4 个触点（全为 `0V`） |
+| :---: | :---: |
+| ![点烟器负极搭点](04.png) | ![USB-A公头4个触点](03.png) |
+
+1. **把万用表拧到 `直流电压档`（`V⎓`，例如 `20V` 档）。**
+   - *❌ **严禁**拧到通断档/蜂鸣档测带电线路！*
+2. **先只给供电线（C）通电**（A 和 B 先悬空，不要插车也不要插手机）。
+   - **黑表笔（负极）搭哪里？**
+     - **在车里测（车充插在点烟器并通电）：** 轻轻搭在 `04.png` 红箭头所指的任意一处金属上——**车充露出来的金属筒身**，或**点烟器插座外圈露出的银色金属环**（注意：千万别捅到洞底中间的 **+12V 正极**！）。如果你的车充是全隐形的、没有露出金属，可改搭旁边另一个空点烟器口侧壁、车内未喷漆金属螺丝，或线材本身的 **黑线 / GND（Pin 4）**。
+     - **在家里测（用 220V 手机充电头）：** 充电头与车身地隔离，必须搭线材本身的 **黑线 / GND（Pin 4）**。
+3. **第 1 测 —— 确认延长线母头（B）有电（约 `4.7V–5.2V`）：**
+   - **红表笔**轻触 **延长线母头（B）** 内的 `+5V` 触点。
+   - 确认读数为 **`~4.7V–5.2V`**！这一步同时证明了 **4 件事**：车充已插到底且通电、黑表笔搭在真负极上、万用表及挡位全对、C→B 的供电线接好了。
+   - *（如果显示 `0V`，先检查点烟器是否通电/插紧、黑表笔是否搭牢，不要直接跳过这一步！）*
+4. **第 2 测 —— 逐一扫测延长线公头（A）全部 4 个触点（必须全为 `0V`）：**
+   - 黑表笔保持不动，用 **红表笔** 依次轻点 `03.png` 红箭头所指的 **延长线公头（A）里面的 4 根金属触点（金手指）**。
+   - **✅ 4 个触点全部为 `0V`（或 `< 0.1V`）：** 安全过关！彻底杜绝外接 5V 倒灌进 CIC 手套箱 USB 口的风险，可以放心装车。
+   - **❌ 任意 1 个触点大于 `0.5V`（如 `1V–5V`）：** **立刻停手，绝对不要插车！** 说明接错了线、有细铜丝搭线，或者你买到了乱标色的劣质假线——重新检查接线，或直接换一根正规线！
+5. 两项全部通过后，理顺并修剪多余的铝箔与裸露铜丝防止刺破胶带，确保每个接头和剪断的公头红线完全绝缘，最后用汽车绒布胶带/高温胶带整体裹紧防拉扯，再上车测试！
 
 ---
 
