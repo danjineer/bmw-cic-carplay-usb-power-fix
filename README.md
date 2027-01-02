@@ -4,15 +4,17 @@
 
 A DIY **external 5V power-injection USB Y-cable** workaround for wired CarPlay disconnects, dropouts, and `io-usb` hangs on **[`wdijahah/bmw-cic-mmi`](https://github.com/wdijahah/bmw-cic-mmi)** caused by the old BMW CIC glovebox USB port's **500 mA** hardware current limit (related: [#25](https://github.com/wdijahah/bmw-cic-mmi/issues/25), [#38](https://github.com/wdijahah/bmw-cic-mmi/issues/38)).
 
-> > [!CAUTION]
-> ### ⚠️ HIGH-RISK WARNING & LEGAL DISCLAIMER (READ BEFORE PROCEEDING)
+Non-commercial community DIY share. Credit to **`wdijahah/bmw-cic-mmi`** and all contributors for making native CIC CarPlay possible!
+
+## ⚠️⚠️⚠️ HIGH-RISK WARNING & LEGAL DISCLAIMER (READ BEFORE PROCEEDING)
+
+> [!CAUTION]
+> **⚠️⚠️⚠️ DO NOT CUT ANY WIRES OR PLUG ANYTHING INTO YOUR BMW UNTIL YOU FINISH ALL STEPS AND PASS THE MANDATORY `0V` MULTIMETER CHECK!**
 >
-> 1. **Non-Commercial Personal Experiment Only:** This repository strictly documents the author's personal, unpaid DIY experiment performed **solely on one specific test vehicle** (`2010 BMW E93 330i`, CIC `CICC01A`, `iPhone SE 3rd gen`). It is shared strictly for informational and technical discussion purposes only, does **not** constitute professional automotive/electrical repair advice, and has **not** been tested on other vehicles, CIC hardware/firmware revisions, phone models, or cable brands.
+> 1. **Non-Commercial Personal Experiment Only:** This repository strictly documents the author's personal, unpaid DIY experiment performed **solely on one specific test vehicle** (`2010 BMW E93 330i`, CIC `CICC01A`, `iPhone SE 3rd gen`). It is shared strictly for informational discussion only, is **not** professional automotive/electrical repair advice, and has **not** been tested across other vehicles, CIC hardware/firmware revisions, phone models, or cable brands.
 > 2. **Severe Risk of Hardware & Electrical Damage:** Modifying USB power wiring carries a **high risk of short circuit, wiring error, and external `+5V` backfeed**—which can **permanently destroy your BMW CIC head unit motherboard**, damage connected phones/chargers, or cause vehicle electrical faults/fire if improperly insulated or handled.
-> 3. **Prerequisite Skill & Mandatory Safety Check:** This DIY guide is intended **only** for readers with basic electrical/soldering competence. You **MUST** completely disconnect and insulate the glovebox-side `+5V` (red) wire and pass the **`0V` multimeter verification** before plugging anything into the car. **Skipping any safety check or modifying cables carelessly drastically multiplies the risk of permanent damage.**
-> 4. **Provided "AS-IS" — 100% At Your Own Risk:** To the fullest extent permitted by applicable law, this guide is provided **"AS IS"** without any express or implied warranty of safety, compatibility, or fitness for any purpose. By reading or attempting any modification described herein, you acknowledge these severe risks and agree that **you voluntarily assume 100% of all risks, liabilities, repair costs, and consequences**.
->
-> *⚠️ Do NOT plug your modified cable into the car until you finish **all steps** and read the **CRITICAL SAFETY WARNING** right after Step 4!*
+> 3. **Prerequisite Skill & Mandatory Safety Check:** Intended **only** for readers with basic electrical/soldering competence. You **MUST** completely disconnect and insulate the glovebox-side `+5V` (red) wire and pass the **`0V` multimeter verification** before plugging anything into the car. **Skipping any safety check drastically multiplies the risk of permanent damage.**
+> 4. **Provided "AS-IS" — 100% At Your Own Risk:** To the fullest extent permitted by applicable law, this guide is provided **"AS IS"** without any express or implied warranty. By reading or attempting any modification herein, you acknowledge these severe risks and agree that **you voluntarily assume 100% of all risks, liabilities, repair costs, and consequences**.
 
 ---
 
@@ -103,11 +105,14 @@ Count the wires on each end to make sure nothing got mixed up:
 
 ---
 
-### ⚠️ CRITICAL SAFETY WARNING (CHECK THIS 3 TIMES BEFORE PLUGGING INTO YOUR CAR!)
+### ⚠️⚠️⚠️ CRITICAL SAFETY WARNING (CHECK THIS 3 TIMES BEFORE PLUGGING INTO YOUR CAR!)
 
-1. **THE RED (+5V) WIRE ON EXTENSION MALE (A)** (the plug going into the BMW glovebox USB) **MUST BE COMPLETELY DISCONNECTED** from everything else!
-2. **INSULATE THAT CUT RED WIRE BY ITSELF** so it can 100% never touch any other wire, foil, or metal shield braid (especially under car vibration!).
-3. **DO NOT SKIP THE 0V MULTIMETER CHECK BELOW** — sending external 5V backwards into the glovebox USB port risks damaging your CIC motherboard!
+> [!CAUTION]
+> **⚠️⚠️⚠️ STOP AND VERIFY ALL 3 ITEMS BELOW BEFORE TOUCHING YOUR BMW!**
+>
+> 1. **THE RED (+5V) WIRE ON EXTENSION MALE (A)** (the plug going into the BMW glovebox USB) **MUST BE COMPLETELY DISCONNECTED** from everything else!
+> 2. **INSULATE THAT CUT RED WIRE BY ITSELF** so it can 100% never touch any other wire, foil, or metal shield braid (especially under car vibration!).
+> 3. **DO NOT SKIP THE 0V MULTIMETER CHECK BELOW** — sending external 5V backwards into the glovebox USB port risks permanently frying your CIC motherboard!
 
 ---
 
@@ -169,11 +174,14 @@ Even on the latest `12.19` build (which already caps `iAP2` charging at 500 mA i
 
 > **Important Tip:** Always start with the DIY cable on a fresh CIC boot (or reboot the CIC once if a stock cable already tripped the USB port).
 
-## ⚠️ Disclaimer & Limitation of Liability
+## ⚠️⚠️⚠️ Disclaimer & Limitation of Liability
 
-1. **Personal Log Only:** All instructions, wiring diagrams, and test results reflect only the author's personal experience on a single vehicle (`2010 E93 330i`). Different BMW models, production years, CIC hardware revisions, and third-party USB cables (including non-standard wire colors) may behave differently.
-2. **No Guarantee & No Endorsement:** The author sells nothing, receives no compensation, and does not endorse or guarantee the quality or wiring accuracy of any third-party cables, chargers, or tools.
-3. **Limitation of Liability:** To the maximum extent permitted by applicable law (including relevant civil law principles), **the author shall not be liable for any direct, indirect, incidental, or consequential damages, property loss (including fried CIC head units, damaged vehicles, phones, or chargers), or repair costs** arising from the use, misuse, misunderstanding, or inability to follow any information in this repository. If you do not accept full responsibility for your own actions, **do not attempt this DIY modification** and consult a qualified automotive technician.
+> [!CAUTION]
+> **⚠️⚠️⚠️ READ CAREFULLY BEFORE ATTEMPTING — 100% AT YOUR OWN RISK!**
+>
+> 1. **Personal Log Only:** All instructions, wiring diagrams, and test results reflect only the author's personal experience on a single specific vehicle (`2010 E93 330i`). Different BMW models, production years, CIC hardware/firmware revisions, and third-party USB cables (including non-standard wire colors) may behave differently. This guide specifically addresses disconnects caused by the 500 mA glovebox hardware limit and does not fix unrelated pure-software bugs.
+> 2. **No Guarantee & No Endorsement:** The author sells nothing, receives no compensation, and does not endorse or guarantee the quality or wiring accuracy of any third-party cables, chargers, or tools.
+> 3. **Limitation of Liability:** Provided strictly **"AS IS"** without warranty of any kind. To the maximum extent permitted by applicable law, **the author shall not be liable for any direct, indirect, incidental, or consequential damages, property loss (including fried CIC head units, damaged vehicles, phones, or chargers), or repair costs** arising from the use, misuse, misunderstanding, or inability to follow any information in this repository. If you do not accept full responsibility for your own actions, **do not attempt this DIY modification** and consult a qualified automotive technician.
 
 ---
 
@@ -185,15 +193,17 @@ Even on the latest `12.19` build (which already caps `iAP2` charging at 500 mA i
 
 针对开源项目 **[`wdijahah/bmw-cic-mmi`](https://github.com/wdijahah/bmw-cic-mmi)** 有线 CarPlay 容易断连、甚至把主机 USB 驱动搞挂死（需重启主机）的问题（关联：[#25](https://github.com/wdijahah/bmw-cic-mmi/issues/25)、[#38](https://github.com/wdijahah/bmw-cic-mmi/issues/38)），分享一个自己动手制作并已完成实测的 **DIY 外接 5V 独立供电 USB 转接线方案**。
 
+纯非商业技术分享。感谢 `wdijahah/bmw-cic-mmi` 作者及社区贡献者带来的原生 CIC CarPlay！
+
+## ⚠️⚠️⚠️ 重要风险警示与法律免责声明（继续阅读或动手前必看！！）
+
 > [!CAUTION]
-> ### ⚠️ 重要风险警示与法律免责声明（继续阅读或动手前必看！！）
+> **⚠️⚠️⚠️ 未完成全部分线绝缘与万用表 `0V` 检测前，严禁将改好的线插进宝马车内！！**
 >
 > 1. **纯个人非商业实验记录：** 本教程仅记录作者本人对其**名下特定一台测试车辆**（`2010 款宝马 E93 330i`，CIC 软件 `CICC01A`，`iPhone SE 3`）所做的无偿个人 DIY 实验过程与实测结果，**仅限技术交流与参考，不构成任何专业汽车维修指导、改装建议或官方方案**。本人**未在其他任何车型、年份、CIC 主机硬件批次、手机型号或第三方线材上做过普遍性测试**。
 > 2. **极高风险警示（务必谨慎）：** 自行剪线、改线涉及车载供电回路，操作风险极大。一旦出现**线色错标、接错线、绝缘不良导致车内颠簸短路、或未彻底切断手套箱端红线（+5V）**，外部 5V 电压倒灌极易**瞬间永久烧毁你的宝马 CIC 主机主板**，并存在损坏手机、车充甚至引发车载电路故障的安全隐患。
 > 3. **操作前提与不可省略的安全步骤：** 本方案仅适合具备基本动手能力与基础电工安全常识的车主参考。**上车前必须严格完成“公头红线单独剪断绝缘”及“万用表全触点 `0V` 实测”**；任何跳过检测步骤、凭猜测接线或使用非标劣质线材的行为，均属于极高危操作。
 > 4. **风险自担（按现状提供）：** 本人不对任何第三方线材/工具的质量或适用性作任何担保。**你选择参考、模仿或实施本教程任何步骤，即代表你已完全知晓上述巨大风险，并自愿自行承担由此产生的一切车辆损坏、财产损失及人身安全责任。**
->
-> *⚠️ 接完线后请务必先看完第 4 步下面的**【最重要安全警告】**并测完 0V，再插上车！*
 
 ---
 
@@ -283,11 +293,14 @@ Even on the latest `12.19` build (which already caps `iAP2` charging at 500 mA i
 
 ---
 
-### ⚠️ 最重要安全警告（接完线、上车前务必看三遍！！）
+### ⚠️⚠️⚠️ 最重要安全警告（接完线、上车前务必看三遍！！）
 
-1. **延长线公头（A，直接插手套箱 USB 的那一端）里面的红线（+5V），必须彻底断开，绝对不要接任何东西！**
-2. **这根剪断的公头红线必须单独严实包裹绝缘，确保百分百不会碰到其他任何线、铝箔或金属屏蔽网！**（车内震动大，碰了就是短路）
-3. **下面第 5 步的万用表 0V 检测绝对不能省！** 一旦外接 5V 倒灌进手套箱 USB 口，有可能烧坏 CIC 主板！
+> [!CAUTION]
+> **⚠️⚠️⚠️ 插车前最后核对，三条缺一不可！！**
+>
+> 1. **延长线公头（A，直接插手套箱 USB 的那一端）里面的红线（+5V），必须彻底断开，绝对不要接任何东西！**
+> 2. **这根剪断的公头红线必须单独严实包裹绝缘，确保百分百不会碰到其他任何线、铝箔或金属屏蔽网！**（车内震动大，碰了就是短路）
+> 3. **下面第 5 步的万用表 0V 检测绝对不能省！** 一旦外接 5V 倒灌进手套箱 USB 口，极大概率烧坏 CIC 主板！
 
 ---
 
@@ -347,9 +360,12 @@ Even on the latest `12.19` build (which already caps `iAP2` charging at 500 mA i
 
 > **避坑提醒：** 如果用普通线已经把主机 USB 口搞断保护了，直接拔插换 DIY 线没反应是正常的，**务必先重启一次主机（或熄火锁车休眠后再试）**，再接 DIY 线即可稳定运行。
 
-## ⚠️ 免责声明与责任限制
+## ⚠️⚠️⚠️ 免责声明与责任限制
 
-1. **适用范围与个体差异：** 本文所有图文均仅代表作者个人特定测试车辆下的历史记录，不保证本方法在你的车辆或设备上有效或安全。不同年份车型电路、不同品牌 USB 线材内部线色（部分杂牌线可能存在乱标线色）均可能存在未知差异，且本方案无法解决无关的纯软件 Bug 或特定主机固件故障。
-2. **非营利与无担保声明：** 本人为非营利个人技术分享，不销售任何硬件、不收取任何费用，亦与任何线材或工具商家无任何利益关联，不对第三方产品的质量、安全及参数准确性作任何明示或默示保证。
-3. **责任豁免声明：** 本教程内容按**“现状（AS-IS）”**无偿提供。在适用法律（包括相关法律法规）允许的最大范围内，**对于任何人员因阅读、理解、参考、误用或执行本教程内容而产生的任何直接或间接损失（包括但不限于 CIC 主机主板烧毁、车辆电路故障、设备损坏、数据丢失及维修费用），作者概不承担任何法律或经济赔偿责任。**
-4. **不同意请勿操作：** 如果你不具备相应动手与排错能力、缺少万用表等必要安全检测工具，或不同意由本人100%自行承担所有潜在风险，**请立即停止操作**，切勿尝试本教程中的任何改线行为。
+> [!CAUTION]
+> **⚠️⚠️⚠️ 动手前务必知悉 —— 一切操作风险 100% 自负！**
+>
+> 1. **适用范围与个体差异：** 本文所有图文均仅代表作者个人特定测试车辆下的历史记录，不保证本方法在你的车辆或设备上有效或安全。本方案仅针对手套箱 USB 500mA 硬件限流导致的断连与挂死，无法解决无关的纯软件 Bug 或特定 CIC 固件问题；不同年份车型电路、不同品牌 USB 线材内部线色（部分杂牌线可能存在乱标线色）均可能存在未知差异。
+> 2. **非营利与无担保声明：** 本人为非营利个人技术分享，不销售任何硬件、不收取任何费用，亦与任何线材或工具商家无任何利益关联，不对第三方产品的质量、安全及参数准确性作任何明示或默示保证。
+> 3. **责任豁免声明：** 本教程内容按**“现状（AS-IS）”**无偿提供。在适用法律（包括《中华人民共和国民法典》等相关法律法规）允许的最大范围内，**对于任何人员因阅读、理解、参考、误用或执行本教程内容而产生的任何直接或间接损失（包括但不限于 CIC 主机主板烧毁、车辆电路故障、设备损坏、数据丢失及维修费用），作者概不承担任何法律或经济赔偿责任。**
+> 4. **不同意请勿操作：** 如果你不具备相应动手与排错能力、缺少万用表等必要安全检测工具，或不同意由本人 100% 自行承担所有潜在风险，**请立即停止操作**，切勿尝试本教程中的任何改线行为。
